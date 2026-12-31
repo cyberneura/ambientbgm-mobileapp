@@ -1,3 +1,4 @@
+import AVFAudio
 import UIKit
 import Capacitor
 
@@ -7,7 +8,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        // Allow WebView audio to continue when the device locks or the app backgrounds.
+        // WebKit activates the session when playback starts, avoiding interruptions at launch.
+        do {
+            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
+        } catch {
+            NSLog("Failed to configure playback audio session: %@", String(describing: error))
+        }
         return true
     }
 

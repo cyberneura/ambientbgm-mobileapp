@@ -33,3 +33,16 @@ player on a phone screen.
 ## License
 
 MIT
+
+## iOS background audio
+
+The native app configures `AVAudioSession` with the `playback` category at launch
+and declares the `audio` background mode in `Info.plist`. WebKit activates the
+audio session when the user starts playback; launching the app alone should not
+interrupt audio from another app. Native changes require rebuilding and
+reinstalling the app.
+
+On a physical iPhone, start playback, lock the screen for at least 30 seconds,
+and verify playback continues. Also check switching apps, the next track, and
+resuming after an audio interruption. A simulator build does not verify these
+behaviors.
