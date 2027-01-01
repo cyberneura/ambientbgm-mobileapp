@@ -1,6 +1,6 @@
 {
   "name": "ambientbgm-mobileapp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "iOS / Android app for AmbientBGM.com (Capacitor wrapper around the web player)",
   "scripts": {
     "sync": "cap sync",
